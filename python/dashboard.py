@@ -1,5 +1,6 @@
 import time
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -41,9 +42,13 @@ def live():
     scored = signals[signals["actual"].notna() & (signals["signal"] != "wait")]
     d.metric("Past up/down accuracy", f"{(scored.signal == scored.actual).mean():.0%}" if len(scored) else "n/a",
              help=f"{len(scored)} scored signals")
+    d.caption(f"Based on {len(scored)} scored signals")
 
-    chart = candles.assign(time=pd.to_datetime(candles.open_time, unit="ms")).set_index("time")["close"]
-    st.line_chart(chart.sort_index())
+    prices = candles.assign(time=pd.to_datetime(candles.open_time, unit="ms"))
+    st.altair_chart(alt.Chart(prices).mark_line().encode(
+        x=alt.X("time:T", title=None),
+        y=alt.Y("close:Q", title="price", scale=alt.Scale(zero=False))),  # zoom on the price range
+        width="stretch")
     if not signals.empty:
         table = signals.head(20).assign(time=pd.to_datetime(signals.head(20).open_time, unit="ms"))
         st.dataframe(table[["time", "price", "signal", "confidence", "actual"]], hide_index=True)
