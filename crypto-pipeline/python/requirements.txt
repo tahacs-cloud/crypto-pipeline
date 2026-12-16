@@ -1,0 +1,9 @@
+pandas
+pyarrow
+scikit-learn
+lightgbm
+joblib
+requests
+psycopg[binary]
+kafka-python
+streamlit

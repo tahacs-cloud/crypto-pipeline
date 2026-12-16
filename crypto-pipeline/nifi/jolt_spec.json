@@ -1,0 +1,29 @@
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "data": {
+        "k": {
+          "s": "symbol",
+          "t": "open_time",
+          "o": "open",
+          "h": "high",
+          "l": "low",
+          "c": "close",
+          "v": "volume",
+          "n": "trades"
+        }
+      }
+    }
+  },
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      "open": "=toDouble",
+      "high": "=toDouble",
+      "low": "=toDouble",
+      "close": "=toDouble",
+      "volume": "=toDouble"
+    }
+  }
+]
