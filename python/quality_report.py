@@ -1,4 +1,4 @@
-"""Writes the data quality report you show the jury."""
+"""Writes the data quality report."""
 from common import DATA, history
 from features import HORIZON, MINUTE, THRESHOLD, add_features, add_labels
 

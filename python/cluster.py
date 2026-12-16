@@ -1,4 +1,4 @@
-"""Optional second technique: groups market periods with K-means."""
+"""Groups market periods into three types with K-means."""
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
